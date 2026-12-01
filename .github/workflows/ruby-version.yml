@@ -103,21 +103,3 @@ jobs:
     uses: ./.github/workflows/test.yml
     with:
       ref: ${{ github.head_ref }}
-
-  # Replaces the auto-merge from dependabot-auto-merge.yml, which would not wait for the synced state
-  dependabot-automerge:
-    runs-on: ubuntu-latest
-    needs: test
-    if: ${{ github.actor == 'dependabot[bot]' && ! contains(github.event.pull_request.labels.*.name, 'manually') }}
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - name: Enable auto-merge for Dependabot PRs, not marked as manually
-        run: |
-          gh pr review --approve "$PR_URL"
-          gh pr edit --add-label "automerge" "$PR_URL"
-          gh pr merge --auto --squash --delete-branch "$PR_URL"
-        env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
