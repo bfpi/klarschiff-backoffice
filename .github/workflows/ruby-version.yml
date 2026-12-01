@@ -68,7 +68,7 @@ jobs:
           sed -i -E "s/^(FROM ruby:)[0-9.]+(-.* AS base)$/\1${TARGET}\2/" Dockerfile
       - name: Set up Ruby
         if: ${{ steps.versions.outputs.target }}
-        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: ${{ steps.versions.outputs.target }}
       - name: Update Gemfile.lock
