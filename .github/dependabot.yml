@@ -12,11 +12,29 @@ updates:
     ignore:
       - dependency-name: "bootstrap"
         versions: [">= 5.2", "< 6"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       bundler-security:
         applies-to: security-updates
         patterns:
           - "*"
+
+  - package-ecosystem: "bundler"
+    directory: "/"
+    target-branch: master # additional config for major updates, see https://github.com/dependabot/dependabot-core/issues/1778#issuecomment-1988140219
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 5
+    versioning-strategy: increase-if-necessary
+    labels:
+      - "manually"
+    ignore:
+      - dependency-name: "bootstrap"
+        versions: [">= 5.2", "< 6"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-patch", "version-update:semver-minor"]
 
   - package-ecosystem: "npm"
     directory: "/"
