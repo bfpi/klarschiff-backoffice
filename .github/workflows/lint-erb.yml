@@ -2,7 +2,6 @@ name: ERB Templates
 
 on:
   - push
-  - workflow_call
 
 permissions:
   contents: read
