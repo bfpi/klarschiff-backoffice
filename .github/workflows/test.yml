@@ -14,6 +14,7 @@ env:
 
 jobs:
   test:
+    name: Rails tests
     runs-on: ubuntu-latest
     services:
       postgres:
