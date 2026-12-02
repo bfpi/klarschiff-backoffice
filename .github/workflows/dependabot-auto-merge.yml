@@ -8,8 +8,6 @@ permissions:
 
 env:
   RAILS_ENV: test
-  # Set to false to approve and merge security updates instead of only logging it
-  AUTOMERGE_DRY_RUN: true
 
 jobs:
   # Security updates are grouped in *-security groups (see dependabot.yml)
@@ -100,10 +98,6 @@ jobs:
     steps:
       - name: Enable auto-merge for security update
         run: |
-          if [ "${AUTOMERGE_DRY_RUN}" = true ]; then
-            echo "::notice::Dry run, would approve and enable auto-merge for ${PR_URL}"
-            exit 0
-          fi
           gh pr review --approve "${PR_URL}"
           gh pr edit --add-label "automerge" "${PR_URL}"
           gh pr merge --auto --squash --delete-branch "${PR_URL}"
