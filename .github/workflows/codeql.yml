@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze (${{ matrix.language }})
+    name: CodeQL analysis (${{ matrix.language }})
     runs-on: ubuntu-latest
     permissions:
       actions: read # required for workflow runs in private repositories
