@@ -12,8 +12,8 @@ updates:
     ignore:
       - dependency-name: "bootstrap"
         versions: [">= 5.2", "< 6"]
-      - dependency-name: "rails"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       bundler-security:
         applies-to: security-updates
@@ -22,7 +22,7 @@ updates:
 
   - package-ecosystem: "bundler"
     directory: "/"
-    target-branch: master # additional config for bundler, see https://github.com/dependabot/dependabot-core/issues/1778#issuecomment-1988140219
+    target-branch: master # additional config for major updates, see https://github.com/dependabot/dependabot-core/issues/1778#issuecomment-1988140219
     schedule:
       interval: "monthly"
     cooldown:
@@ -34,7 +34,7 @@ updates:
       - dependency-name: "bootstrap"
         versions: [">= 5.2", "< 6"]
       - dependency-name: "*"
-        update-types: ["version-update:semver-patch"]
+        update-types: ["version-update:semver-patch", "version-update:semver-minor"]
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -66,7 +66,7 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/"
-    target-branch: master # additional config for minor updates, see bundler above
+    target-branch: master # additional config for minor updates, see https://github.com/dependabot/dependabot-core/issues/1778#issuecomment-1988140219
     schedule:
       interval: "monthly"
     cooldown:
@@ -89,7 +89,7 @@ updates:
 
   - package-ecosystem: "docker-compose"
     directory: "/"
-    target-branch: master # additional config for minor updates, see bundler above
+    target-branch: master # additional config for minor updates, see https://github.com/dependabot/dependabot-core/issues/1778#issuecomment-1988140219
     schedule:
       interval: "monthly"
     cooldown:
