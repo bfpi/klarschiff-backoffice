@@ -16,7 +16,6 @@ jobs:
     outputs:
       security: ${{ steps.classify.outputs.security }}
       major: ${{ steps.classify.outputs.major }}
-      dependency-names: ${{ steps.metadata.outputs.dependency-names }}
     steps:
       - name: Dependabot metadata
         id: metadata
@@ -73,7 +72,7 @@ jobs:
   dependabot-automerge:
     runs-on: ubuntu-latest
     needs: security-labels
-    if: ${{ needs.security-labels.outputs.security == 'true' && needs.security-labels.outputs.major != 'true' && ! contains(needs.security-labels.outputs.dependency-names, 'bootstrap') && ! contains(github.event.pull_request.labels.*.name, 'manually') }}
+    if: ${{ needs.security-labels.outputs.security == 'true' && needs.security-labels.outputs.major != 'true' }}
     permissions: {}
     steps:
       - name: Create GitHub App token
