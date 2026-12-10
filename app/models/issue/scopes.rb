@@ -97,8 +97,8 @@ class Issue
       end
 
       def authorized_group_ids(user = Current.user)
-        return user.groups.active.ids unless user&.role_regional_admin?
-        Group.authorized(user).ids # allow issues of inactive groups for regio admin
+        return user.groups.active.ids unless user&.role_regional?
+        Group.authorized(user).ids # allow issues of inactive groups for regional roles
       end
     end
   end

@@ -396,6 +396,7 @@ de:
         admin: Administrator
         editor: Bearbeiter
         regional_admin: Regionaladministrator
+        regional_editor: Regionalbearbeiter
   export_xlsx: Export als Excel-Tabelle
   extended_search: Erweiterte Suche
   field_services:

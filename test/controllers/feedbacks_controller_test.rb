@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class FeedbacksControllerTest < ActionDispatch::IntegrationTest
-  %i[admin regional_admin].each do |role|
+  (admin_roles = %i[admin regional_admin]).each do |role|
     test "authorized index for #{role}" do
       login username: role
       get '/feedbacks'
@@ -11,9 +11,11 @@ class FeedbacksControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'not authorized index for editor' do
-    login username: :editor
-    get '/feedbacks'
-    assert_response :forbidden
+  (TEST_ROLES - admin_roles).each do |role|
+    test "not authorized index for #{role}" do
+      login username: role
+      get '/feedbacks'
+      assert_response :forbidden
+    end
   end
 end

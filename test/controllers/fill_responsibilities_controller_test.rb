@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class FillResponsibilitiesControllerTest < ActionDispatch::IntegrationTest
-  %i[admin regional_admin].each do |role|
+  (admin_roles = %i[admin regional_admin]).each do |role|
     test "new for #{role}" do
       login username: role
       get '/fill_responsibilities/new', xhr: true
@@ -11,10 +11,12 @@ class FillResponsibilitiesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'not authorized new for editor' do
-    login username: :editor
-    get '/fill_responsibilities/new'
-    assert_response :forbidden
+  (TEST_ROLES - admin_roles).each do |role|
+    test "not authorized new for #{role}" do
+      login username: role
+      get '/fill_responsibilities/new'
+      assert_response :forbidden
+    end
   end
 
   test 'does not create with missing required param' do

@@ -12,7 +12,7 @@ class County < ApplicationRecord
 
   def self.authorized(user = Current.user)
     return all if user&.role_admin?
-    return none unless user&.role_regional_admin?
+    return none unless user&.role_regional?
     where id: user.groups.where(type: 'CountyGroup').select(:reference_id)
   end
 end

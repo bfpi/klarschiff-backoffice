@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class IssuesControllerTest < ActionDispatch::IntegrationTest
-  %i[admin regional_admin editor].each do |role|
+  TEST_ROLES.each do |role|
     test "authorized index for #{role}" do
       login username: role
       get '/issues'
@@ -31,12 +31,25 @@ class IssuesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  %i[admin regional_admin editor].each do |role|
+  TEST_ROLES.each do |role|
     test "authorized edit for #{role}" do
       login username: role
       issue = issue(:received)
       get "/issues/#{issue.id}/edit"
       assert_response :success
+    end
+  end
+
+  %i[regional_admin regional_editor].each do |role|
+    test "not found for issue outside of region as #{role}" do
+      login username: role
+      issue = issue(:received_not_accepted_two)
+      get "/issues/#{issue.id}"
+      assert_response :not_found
+      assert_no_changes -> { issue.reload.responsibility_accepted } do
+        patch "/issues/#{issue.id}.js", params: { issue: { responsibility_action: :accept } }
+      end
+      assert_response :not_found
     end
   end
 
