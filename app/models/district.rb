@@ -10,7 +10,7 @@ class District < ApplicationRecord
 
   def self.authorized(user = Current.user)
     return all if user&.role_admin?
-    return none unless user&.role_regional_admin?
+    return none unless user&.role_regional?
     where authority: Authority.authorized(user).select(:id)
   end
 

@@ -55,6 +55,7 @@ class GroupTest < ActiveSupport::TestCase
     groups = user.groups.active.distinct.pluck(:type, :reference_id)
       .map { |(t, r)| Group.where type: t, reference_id: r }.inject(:or)
     assert_equal groups.ids, Group.authorized(user).ids
+    assert_equal Group.authorized(user).ids.sort, Group.authorized(user(:regional_editor)).ids.sort
   end
 
   test 'create with valid attributes' do

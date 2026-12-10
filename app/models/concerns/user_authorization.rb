@@ -7,6 +7,10 @@ module UserAuthorization
     @static_permissions ||= STATIC_PERMISSIONS.select { |_, roles| roles.any? { |name| send :"role_#{name}?" } }.keys
   end
 
+  def role_regional?
+    role_regional_editor? || role_regional_admin?
+  end
+
   def authorized?(action, object = nil)
     return false unless active?
     case action
@@ -96,7 +100,7 @@ module UserAuthorization
   end
 
   def permitted_group_types
-    return [] if role_editor?
+    return [] if role_editor? || role_regional_editor?
     if role_regional_admin?
       return %w[InstanceGroup CountyGroup
                 AuthorityGroup] & Group.authorized(self).distinct.pluck(:type)
@@ -110,8 +114,8 @@ module UserAuthorization
 
   STATIC_PERMISSIONS = {
     change_user: %i[admin],
-    delegations: %i[admin regional_admin],
-    issues: %i[admin regional_admin],
+    delegations: %i[admin regional_admin regional_editor],
+    issues: %i[admin regional_admin regional_editor],
     list_log_entries: %i[admin regional_admin],
     manage_editorial_notifications: %i[admin regional_admin],
     manage_feedbacks: %i[admin regional_admin],
@@ -124,7 +128,7 @@ module UserAuthorization
     manage_users: %i[admin regional_admin],
     resend_responsibility: %i[admin],
     test: %i[admin],
-    view_dashboard: %i[admin regional_admin editor]
+    view_dashboard: %i[admin regional_admin editor regional_editor]
   }.freeze
 
   class NotAuthorized < StandardError
