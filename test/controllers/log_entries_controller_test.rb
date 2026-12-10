@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class LogEntriesControllerTest < ActionDispatch::IntegrationTest
-  %i[admin regional_admin].each do |role|
+  (admin_roles = %i[admin regional_admin]).each do |role|
     test "authorized index as #{role}" do
       login username: role
       get '/log_entries'
@@ -11,9 +11,11 @@ class LogEntriesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'not authorized index as editor' do
-    login username: 'editor'
-    get '/log_entries'
-    assert_response :forbidden
+  (TEST_ROLES - admin_roles).each do |role|
+    test "not authorized index for #{role}" do
+      login username: role
+      get '/log_entries'
+      assert_response :forbidden
+    end
   end
 end

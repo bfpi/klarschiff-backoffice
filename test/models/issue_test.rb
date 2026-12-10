@@ -139,6 +139,12 @@ class IssueTest < ActiveSupport::TestCase
     assert_empty Issue.authorized(user(:editor2))
   end
 
+  test 'authorized scope for regional_editor matches regional_admin of same region' do
+    ids = Issue.authorized(user(:regional_editor)).ids
+    assert_equal Issue.authorized(user(:regional_admin)).ids.sort, ids.sort
+    assert_not_includes ids, issue(:received_not_accepted_two).id
+  end
+
   test 'ensure status_note_template value for responibility' do
     value = Config.for(:status_note_template, env: nil)['Zuständigkeit']
     assert_not_nil value

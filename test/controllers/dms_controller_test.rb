@@ -38,6 +38,14 @@ class DmsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'span', text: 'Kommunikation mit d.3 momentan nicht möglich'
   end
 
+  %i[regional_admin regional_editor].each do |role|
+    test "not found for issue outside of region as #{role}" do
+      login username: role
+      get dms_index_path(issue_id: issue(:received_not_accepted_two).id)
+      assert_response :not_found
+    end
+  end
+
   private
 
   def d3_config
@@ -46,8 +54,9 @@ class DmsControllerTest < ActionDispatch::IntegrationTest
 
   def request_dms(search_result)
     api = DmsApi.new(d3_config)
+    scope = Minitest::Mock.new.expect(:find, @issue, [@issue.id.to_s])
     @issue.stub(:dms, 'd3:AAUTO') do
-      Issue.stub(:find, @issue) do
+      Issue.stub(:authorized_responsibility, scope) do
         api.stub(:search, search_result) do
           with_dms_settings { DmsApi.stub(:new, api) { get dms_index_path(issue_id: @issue.id) } }
         end

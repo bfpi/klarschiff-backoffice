@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class CategoriesControllerTest < ActionDispatch::IntegrationTest
-  %i[admin regional_admin editor].each do |role|
+  TEST_ROLES.each do |role|
     test "not authorized index for #{role} without manage categories" do
       with_manage_categories_settings(manage_categories: false) do
         login username: role
@@ -33,7 +33,7 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  %i[regional_admin editor].each do |role|
+  (TEST_ROLES - [:admin]).each do |role|
     test "not authorized index for #{role}" do
       with_manage_categories_settings(manage_categories: true) do
         login username: role

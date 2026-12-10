@@ -11,7 +11,7 @@ class User < ApplicationRecord
 
   self.omit_field_log_values += %w[password_digest password_history]
 
-  enum :role, { admin: 0, regional_admin: 1, editor: 2 }, prefix: true
+  enum :role, { admin: 0, regional_admin: 1, editor: 2, regional_editor: 3 }, prefix: true
 
   with_options after_add: :log_habtm_add, after_remove: :log_habtm_remove do
     has_and_belongs_to_many :groups

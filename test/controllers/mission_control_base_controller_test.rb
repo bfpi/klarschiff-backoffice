@@ -12,7 +12,7 @@ class MissionControlBaseControllerTest < ActionDispatch::IntegrationTest
     ActiveJob::QueueAdapters::TestAdapter.remove_method(:activating)
   end
 
-  %i[regional_admin editor].each do |role|
+  (TEST_ROLES - [:admin]).each do |role|
     test "not authorized jobs for #{role}" do
       login username: role
       get '/server_jobs'

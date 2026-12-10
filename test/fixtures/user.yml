@@ -65,6 +65,11 @@ regional_admin3:
   role: 1
   groups: internal2
 
+regional_editor:
+  <<: *DEFAULTS
+  role: 3
+  groups: internal
+
 abc01:
   <<: *DEFAULTS
   role: 2

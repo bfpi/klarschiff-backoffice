@@ -15,7 +15,7 @@ class Authority < ApplicationRecord
 
   def self.authorized(user = Current.user)
     return all if user&.role_admin?
-    return none unless user&.role_regional_admin?
+    return none unless user&.role_regional?
     where(id: user.groups.where(type: 'AuthorityGroup').select(:reference_id))
       .or(where(county: County.authorized(user)))
   end
