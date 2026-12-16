@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class IssuesControllerTest < ActionDispatch::IntegrationTest
-  TEST_ROLES.each do |role|
+  User::ROLES.each do |role|
     test "authorized index for #{role}" do
       login username: role
       get '/issues'
@@ -21,7 +21,7 @@ class IssuesControllerTest < ActionDispatch::IntegrationTest
         assert_response :success
       end
 
-      TEST_ROLES.each do |role|
+      User::ROLES.each do |role|
         test "should sort by #{column} #{dir} as #{role}" do
           login username: role
           get "/issues?order_by[column]=#{column}&order_by[dir]=#{dir}"
@@ -31,7 +31,7 @@ class IssuesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  TEST_ROLES.each do |role|
+  User::ROLES.each do |role|
     test "authorized edit for #{role}" do
       login username: role
       issue = issue(:received)

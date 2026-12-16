@@ -9,7 +9,7 @@ class MailBlacklistsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  (TEST_ROLES - [:admin]).each do |role|
+  (User::ROLES - [:admin]).each do |role|
     test "not authorized index as #{role}" do
       login username: role
       get '/mail_blacklists'

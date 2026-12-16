@@ -17,7 +17,7 @@ class GroupsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  (TEST_ROLES - admin_roles).each do |role|
+  (User::ROLES - admin_roles).each do |role|
     test "not authorized index for #{role}" do
       login username: role
       get '/groups'

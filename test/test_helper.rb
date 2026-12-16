@@ -8,8 +8,6 @@ require 'minitest/mock'
 
 module ActiveSupport
   class TestCase
-    TEST_ROLES = %i[admin regional_admin editor regional_editor].freeze
-
     # Run tests in parallel with specified workers
     parallelize(workers: :number_of_processors)
 
