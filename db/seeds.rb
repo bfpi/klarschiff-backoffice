@@ -16,7 +16,9 @@ require 'csv'
   'jschroeder' => { first_name: 'Jörg', last_name: 'Schröder', email: 'schroeder@bfpi.de', password: 'bfpi',
                     role: User.roles[:admin] },
   'regional_admin' => { first_name: 'Regional', last_name: 'Admin', email: 'regio_admin@bfpi.de', password: 'bfpi',
-                        role: User.roles[:regional_admin] }
+                        role: User.roles[:regional_admin] },
+  'regional_editor' => { first_name: 'Regional', last_name: 'Editor', email: 'regio_editor@bfpi.de', password: 'bfpi',
+                         role: User.roles[:regional_editor] }
 }.each do |login, hsh|
   User.find_or_create_by!(login:) do |user|
     user.first_name = hsh[:first_name]
