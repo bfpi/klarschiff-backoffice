@@ -29,7 +29,7 @@ class Group < ApplicationRecord
   class << self
     def authorized(user = Current.user)
       return all if user&.role_admin?
-      return none unless user&.role_regional_admin?
+      return none unless user&.role_regional?
       user.groups.distinct.pluck(:type, :reference_id).map { |(t, r)| Group.where type: t, reference_id: r }
         .inject :or
     end
