@@ -40,7 +40,7 @@ class IssuesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  %i[regional_admin regional_editor].each do |role|
+  (User::ROLES - [:admin]).each do |role|
     test "not found for issue outside of region as #{role}" do
       login username: role
       issue = issue(:received_not_accepted_two)
