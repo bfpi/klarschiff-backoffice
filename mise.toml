@@ -1,11 +1,19 @@
-[hooks]
-postinstall = [
-  'npx corepack enable',
-  "npx corepack prepare $(node -p \"require('./package.json').packageManager\")"
-]
-
 [env]
 DB_PORT = 5435
 RAILS_ENV = "development"
 SOLID_QUEUE_IN_PUMA = true
 #_.path = "{{config_root}}/bin"
+
+[hooks]
+
+[settings]
+env_shell_expand = true
+idiomatic_version_file_enable_tools = ["ruby", "node"]
+
+[shell_alias]
+dev = 'bundle install && rails assets:clobber tmp:clear && bin/rails s'
+
+[tasks]
+
+[tools]
+yarn = "4"
