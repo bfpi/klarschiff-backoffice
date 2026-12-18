@@ -2,12 +2,6 @@ name: Rails Tests
 
 on:
   push:
-  workflow_call:
-    inputs:
-      ref:
-        description: Git ref to test, defaults to the ref of the triggering event
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -31,7 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
           submodules: true
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

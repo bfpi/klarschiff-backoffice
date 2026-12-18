@@ -22,8 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      changed: ${{ steps.commit.outputs.changes_detected }}
     steps:
       # The sync commit is pushed with a token of the organization's GitHub App
       - name: Create GitHub App token
@@ -103,13 +101,3 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check versions
         run: bin/check-ruby-version
-
-  # Commits pushed with the GITHUB_TOKEN do not trigger other workflows, so the synced state is tested here
-  test:
-    needs: sync
-    if: ${{ needs.sync.outputs.changed == 'true' }}
-    permissions:
-      contents: read
-    uses: ./.github/workflows/test.yml
-    with:
-      ref: ${{ github.head_ref }}
